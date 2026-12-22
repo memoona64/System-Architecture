@@ -1,582 +1,320 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
- 
+# System Design Cheat Sheets – Complete Detailed Explanation
 
+**Complete Detailed Explanation of Every Part of the System Design Cheat Sheets**
 
-</head>
-<body>
+I will go through **every single cheat sheet** and explain each concept in depth — what it means, why it exists, why it matters, how it works, and the thinking behind it.  
+This is written for a complete beginner.
 
-<header>
-  <h1>System Design Notes</h1>
-  <p>Complete Beginner-Friendly Guide • Detailed Explanations with Why</p>
-</header>
+---
 
-<nav>
-  <h2>Table of Contents</h2>
-  <ol>
-    <li><a href="#what">What is System Design?</a></li>
-    <li><a href="#goals">Core Goals of Any System</a></li>
-    <li><a href="#scalability">Scalability – How Systems Grow</a></li>
-    <li><a href="#availability">Availability & Reliability</a></li>
-    <li><a href="#cap">CAP Theorem</a></li>
-    <li><a href="#styles">Common Architecture Styles</a></li>
-    <li><a href="#blocks">Main Building Blocks</a></li>
-    <li><a href="#databases">Databases</a></li>
-    <li><a href="#communication">Communication Between Services</a></li>
-    <li><a href="#patterns">Important Design Patterns</a></li>
-    <li><a href="#approach">How to Approach a System Design Problem</a></li>
-    <li><a href="#guide">Quick Decision Guide</a></li>
-    <li><a href="#advice">Final Advice for Beginners</a></li>
-  </ol>
-</nav>
+## Table of Contents
 
-<!-- 1. What is System Design -->
-<section id="what">
-  <h2>1. What is System Design?</h2>
-  <p><strong>System Design</strong> is the process of deciding how a software system should be structured so that it can handle real-world usage — many users, large amounts of data, failures, and future growth.</p>
-  
-  <p>It answers questions like:</p>
-  <ul>
-    <li>How will the system handle 1 user versus 1 million users?</li>
-    <li>What happens when one part of the system crashes?</li>
-    <li>Where should data be stored?</li>
-    <li>How should different parts of the system communicate?</li>
-    <li>How do we keep the system fast and available?</li>
-  </ul>
+1. [Cheat Sheet 1: What is System Design?](#cheat-sheet-1-what-is-system-design)
+2. [Cheat Sheet 2: Core Goals of Any System](#cheat-sheet-2-core-goals-of-any-system-the-5-big-ones)
+3. [Cheat Sheet 3: Scalability – How Systems Grow](#cheat-sheet-3-scalability--how-systems-grow)
+4. [Cheat Sheet 4: Availability & Reliability](#cheat-sheet-4-availability--reliability)
+5. [Cheat Sheet 5: CAP Theorem](#cheat-sheet-5-cap-theorem)
+6. [Cheat Sheet 6: Common Architecture Styles](#cheat-sheet-6-common-architecture-styles)
+7. [Cheat Sheet 7: Main Building Blocks](#cheat-sheet-7-main-building-blocks)
+8. [Cheat Sheet 8: Databases](#cheat-sheet-8-databases)
+9. [Cheat Sheet 9: Communication Styles](#cheat-sheet-9-communication-styles)
+10. [Cheat Sheet 10: Important Design Patterns](#cheat-sheet-10-important-design-patterns)
+11. [Cheat Sheet 11: How to Approach a System Design Problem](#cheat-sheet-11-how-to-approach-a-system-design-problem)
+12. [Cheat Sheet 12: Quick Decision Guide](#cheat-sheet-12-quick-decision-guide)
+13. [Final Note for Beginners](#final-note-for-beginners)
 
-  <h3>Two Levels of System Design</h3>
-  <table>
-    <tr>
-      <th>Level</th>
-      <th>Focus</th>
-      <th>Why it matters</th>
-    </tr>
-    <tr>
-      <td><strong>High-Level Design (HLD)</strong></td>
-      <td>Big picture – major components and how they connect</td>
-      <td>Helps everyone understand the overall plan and discuss trade-offs</td>
-    </tr>
-    <tr>
-      <td><strong>Low-Level Design (LLD)</strong></td>
-      <td>Detailed design of classes, methods, APIs, and data structures</td>
-      <td>Needed when developers start writing actual code</td>
-    </tr>
-  </table>
+---
 
-  <div class="tip">
-    <strong>Beginner Tip:</strong> Focus on High-Level Design first. A bad high-level design cannot be saved by good code.
-  </div>
-</section>
+## Cheat Sheet 1: What is System Design?
 
-<!-- 2. Core Goals -->
-<section id="goals">
-  <h2>2. Core Goals of Any System</h2>
-  <p>Every serious system tries to achieve these five goals:</p>
+**What it is**  
+System Design is the process of deciding the structure of a software system — which pieces it will have, how those pieces will talk to each other, where data will be stored, and how the system will behave when many users use it at the same time or when things go wrong.
 
-  <table>
-    <tr>
-      <th>Goal</th>
-      <th>Simple Meaning</th>
-      <th>Real-Life Analogy</th>
-      <th>Why it matters</th>
-    </tr>
-    <tr>
-      <td><strong>Scalability</strong></td>
-      <td>Can handle growth in users/data/traffic</td>
-      <td>A road that can be widened</td>
-      <td>A system that works for 1,000 users but collapses at 100,000 is not useful</td>
-    </tr>
-    <tr>
-      <td><strong>Availability</strong></td>
-      <td>System is up and reachable most of the time</td>
-      <td>A shop that almost never closes</td>
-      <td>Users expect services to be available; downtime causes loss of trust and money</td>
-    </tr>
-    <tr>
-      <td><strong>Reliability</strong></td>
-      <td>System works correctly even when things fail</td>
-      <td>A car that still drives safely with one damaged tire</td>
-      <td>Hardware fails, networks break, bugs happen — the system must survive</td>
-    </tr>
-    <tr>
-      <td><strong>Performance</strong></td>
-      <td>Responds quickly and handles many requests</td>
-      <td>Fast service at a restaurant</td>
-      <td>Users leave slow applications</td>
-    </tr>
-    <tr>
-      <td><strong>Maintainability</strong></td>
-      <td>Easy to understand, change, and fix</td>
-      <td>A house with clear wiring</td>
-      <td>Most of the cost of software is in maintaining it over years</td>
-    </tr>
-  </table>
+**Why it exists**  
+Writing code that works for 10 users is easy. Writing code that works for 10 million users, stays fast, and doesn’t crash is hard. System Design is the discipline that helps us solve that problem before we write too much code.
 
-  <div class="warning">
-    <strong>Important Truth:</strong> You cannot maximize all five at the same time. Improving one often hurts another. System Design is the art of making the right trade-offs.
-  </div>
-</section>
+**Two levels explained**
 
-<!-- 3. Scalability -->
-<section id="scalability">
-  <h2>3. Scalability – How Systems Grow</h2>
+| Level | Focus | Why we separate them |
+|-------|------|----------------------|
+| **High-Level Design (HLD)** | Big picture: major components and how they connect | Helps everyone understand the overall plan. You can discuss trade-offs without getting lost in code details. |
+| **Low-Level Design (LLD)** | Detailed design of classes, methods, data structures, APIs | Needed when developers actually start coding. Without good LLD, the high-level plan becomes messy in practice. |
 
-  <h3>Vertical Scaling (Scale Up)</h3>
-  <ul>
-    <li>Make the same machine stronger (more CPU, RAM, disk)</li>
-    <li><strong>Pros:</strong> Simple, little code change needed</li>
-    <li><strong>Cons:</strong> Has physical and cost limits, single point of failure, becomes very expensive</li>
-  </ul>
+**Why beginners should focus on HLD first**  
+If the high-level design is wrong, no amount of beautiful code will save the system. Getting the big structure right is more important at the beginning.
 
-  <h3>Horizontal Scaling (Scale Out)</h3>
-  <ul>
-    <li>Add more machines and distribute the work</li>
-    <li><strong>Pros:</strong> Can grow almost without limit, better fault tolerance, cost grows more linearly</li>
-    <li><strong>Cons:</strong> More complex (requires distributing work, handling consistency, networking)</li>
-  </ul>
+---
 
-  <div class="note">
-    <strong>Key Insight:</strong> Almost every large modern system (Google, Netflix, Amazon, Meta) relies mainly on <strong>horizontal scaling</strong>.
-  </div>
-</section>
+## Cheat Sheet 2: Core Goals of Any System (The 5 Big Ones)
 
-<!-- 4. Availability -->
-<section id="availability">
-  <h2>4. Availability & Reliability</h2>
+These are the main qualities every serious system tries to achieve.
 
-  <h3>Availability (The "Nines")</h3>
-  <table>
-    <tr>
-      <th>Availability</th>
-      <th>Downtime per Year</th>
-      <th>Common Name</th>
-    </tr>
-    <tr><td>99%</td><td>3.65 days</td><td>Two nines</td></tr>
-    <tr><td>99.9%</td><td>8.76 hours</td><td>Three nines</td></tr>
-    <tr><td>99.99%</td><td>52.56 minutes</td><td>Four nines</td></tr>
-    <tr><td>99.999%</td><td>5.26 minutes</td><td>Five nines</td></tr>
-  </table>
+### 1. Scalability
+**Meaning**: The system can handle growth in users, data, or traffic without becoming unusably slow or crashing.
 
-  <h3>How We Improve Availability</h3>
-  <table>
-    <tr>
-      <th>Technique</th>
-      <th>What it does</th>
-      <th>Why we use it</th>
-    </tr>
-    <tr>
-      <td><strong>Redundancy</strong></td>
-      <td>Keep extra copies of important components</td>
-      <td>If one fails, another can take over</td>
-    </tr>
-    <tr>
-      <td><strong>Failover</strong></td>
-      <td>Automatically switch to a healthy copy</td>
-      <td>Manual switching is too slow</td>
-    </tr>
-    <tr>
-      <td><strong>Health Checks</strong></td>
-      <td>Continuously test if a service is alive</td>
-      <td>You need to detect failures quickly</td>
-    </tr>
-    <tr>
-      <td><strong>Graceful Degradation</strong></td>
-      <td>Keep partial functionality when something fails</td>
-      <td>Partial service is better than complete failure</td>
-    </tr>
-  </table>
+**Why it matters**: A system that works perfectly for 1,000 users but collapses at 100,000 users is not useful for a growing product. Businesses want systems that can grow with success.
 
-  <div class="note">
-    <strong>Availability</strong> = "Is the system up?" <br>
-    <strong>Reliability</strong> = "Is the system giving correct results while it is up?"
-  </div>
-</section>
+**Analogy**: A restaurant that can only serve 20 people is fine for a small town. If the town grows, the restaurant must either get bigger or open more branches.
 
-<!-- 5. CAP Theorem -->
-<section id="cap">
-  <h2>5. CAP Theorem</h2>
-  <p>In a distributed system (multiple machines), you can only fully guarantee <strong>two</strong> of these three:</p>
-  <ul>
-    <li><strong>C</strong>onsistency → Every user sees the latest data</li>
-    <li><strong>A</strong>vailability → Every request gets a response</li>
-    <li><strong>P</strong>artition Tolerance → System works even when network between machines breaks</li>
-  </ul>
+### 2. Availability
+**Meaning**: The system is working and reachable whenever users want to use it.
 
-  <div class="warning">
-    <strong>Why Partition Tolerance is required:</strong> Networks <em>do</em> fail. You cannot ignore this reality.
-  </div>
+**Why it matters**: Users expect services (WhatsApp, Google, banking apps) to be available almost all the time. Even a few hours of downtime can cause big financial or reputation damage.
 
-  <h3>Practical Choices</h3>
-  <table>
-    <tr>
-      <th>Choice</th>
-      <th>What you prefer</th>
-      <th>What you sacrifice</th>
-      <th>Typical Use Cases</th>
-    </tr>
-    <tr>
-      <td><strong>CP</strong></td>
-      <td>Correct data</td>
-      <td>Availability during network issues</td>
-      <td>Banking, inventory systems</td>
-    </tr>
-    <tr>
-      <td><strong>AP</strong></td>
-      <td>System stays up</td>
-      <td>Strong consistency (data may be slightly old)</td>
-      <td>Social media, feeds, shopping carts</td>
-    </tr>
-  </table>
+### 3. Reliability
+**Meaning**: The system continues to work correctly even when parts of it fail.
 
-  <p>Many modern systems choose <strong>AP + Eventual Consistency</strong> (data becomes consistent after some time if no new updates occur).</p>
-</section>
+**Why it matters**: Hardware fails, networks break, bugs happen. A reliable system is designed so that these failures do not cause complete collapse or data loss.
 
-<!-- 6. Architecture Styles -->
-<section id="styles">
-  <h2>6. Common Architecture Styles</h2>
+**Difference between Availability and Reliability**:
+- Availability = “Is the system up?”
+- Reliability = “Is the system giving correct results while it is up?”
 
-  <table>
-    <tr>
-      <th>Style</th>
-      <th>Simple Explanation</th>
-      <th>Best When</th>
-      <th>Main Weakness</th>
-    </tr>
-    <tr>
-      <td><strong>Monolith</strong></td>
-      <td>Everything in one application</td>
-      <td>Starting out, small team</td>
-      <td>Hard to scale parts independently</td>
-    </tr>
-    <tr>
-      <td><strong>Layered (N-tier)</strong></td>
-      <td>UI → Business Logic → Database</td>
-      <td>Traditional business apps</td>
-      <td>Can become rigid</td>
-    </tr>
-    <tr>
-      <td><strong>Microservices</strong></td>
-      <td>Many small independent services</td>
-      <td>Large teams, complex domains</td>
-      <td>High operational complexity</td>
-    </tr>
-    <tr>
-      <td><strong>Event-Driven</strong></td>
-      <td>Services communicate via events</td>
-      <td>Real-time & async workflows</td>
-      <td>Harder to debug</td>
-    </tr>
-    <tr>
-      <td><strong>Serverless</strong></td>
-      <td>Cloud runs small functions for you</td>
-      <td>Variable traffic, simple backends</td>
-      <td>Cold starts, vendor lock-in</td>
-    </tr>
-    <tr>
-      <td><strong>CQRS</strong></td>
-      <td>Separate models for reading and writing</td>
-      <td>Very different read/write needs</td>
-      <td>Extra complexity</td>
-    </tr>
-    <tr>
-      <td><strong>Event Sourcing</strong></td>
-      <td>Store every change as an event</td>
-      <td>Need full history/audit</td>
-      <td>More complex storage & queries</td>
-    </tr>
-  </table>
+### 4. Performance
+**Meaning**: The system responds quickly (low latency) and can handle many requests (high throughput).
 
-  <div class="tip">
-    <strong>Beginner Recommendation:</strong> Start with a <strong>Modular Monolith</strong> (one application, cleanly divided into modules). Move to microservices only when you have clear reasons.
-  </div>
-</section>
+**Why it matters**: Users leave slow applications. Studies show that even 100–200ms extra delay can reduce user engagement significantly.
 
-<!-- 7. Building Blocks -->
-<section id="blocks">
-  <h2>7. Main Building Blocks of a System</h2>
+### 5. Maintainability
+**Meaning**: The system is easy for engineers to understand, change, fix, and improve over time.
 
-  <table>
-    <tr>
-      <th>Component</th>
-      <th>Responsibility</th>
-      <th>Why it exists</th>
-      <th>Common Examples</th>
-    </tr>
-    <tr>
-      <td><strong>Load Balancer</strong></td>
-      <td>Distributes traffic across servers</td>
-      <td>Prevents overload + improves availability</td>
-      <td>Nginx, HAProxy, AWS ALB</td>
-    </tr>
-    <tr>
-      <td><strong>Application Server</strong></td>
-      <td>Runs your business logic</td>
-      <td>Executes the actual application code</td>
-      <td>Node.js, Spring Boot, Go</td>
-    </tr>
-    <tr>
-      <td><strong>Database</strong></td>
-      <td>Permanent data storage</td>
-      <td>Stores data reliably</td>
-      <td>PostgreSQL, MySQL, MongoDB</td>
-    </tr>
-    <tr>
-      <td><strong>Cache</strong></td>
-      <td>Extremely fast temporary storage</td>
-      <td>Databases are relatively slow</td>
-      <td>Redis, Memcached</td>
-    </tr>
-    <tr>
-      <td><strong>CDN</strong></td>
-      <td>Serves static files close to users</td>
-      <td>Reduces latency for images, CSS, JS</td>
-      <td>Cloudflare, CloudFront</td>
-    </tr>
-    <tr>
-      <td><strong>Message Queue</strong></td>
-      <td>Asynchronous communication</td>
-      <td>Absorbs traffic spikes + decouples services</td>
-      <td>Kafka, RabbitMQ, SQS</td>
-    </tr>
-    <tr>
-      <td><strong>Object Storage</strong></td>
-      <td>Stores large files</td>
-      <td>Cheap and highly scalable</td>
-      <td>Amazon S3</td>
-    </tr>
-    <tr>
-      <td><strong>API Gateway</strong></td>
-      <td>Single entry point for clients</td>
-      <td>Handles auth, rate limiting, routing</td>
-      <td>Kong, AWS API Gateway</td>
-    </tr>
-  </table>
-</section>
+**Why it matters**: Most of the cost of software is not in building it the first time — it is in maintaining and changing it for years. A system that is hard to change becomes very expensive.
 
-<!-- 8. Databases -->
-<section id="databases">
-  <h2>8. Databases</h2>
+**Important Truth**:  
+You almost never get maximum scores in all five at the same time. Improving one often hurts another. Good system design is the art of making the right trade-offs for your specific situation.
 
-  <h3>SQL vs NoSQL</h3>
-  <table>
-    <tr>
-      <th>Type</th>
-      <th>Strengths</th>
-      <th>Weaknesses</th>
-      <th>Best For</th>
-    </tr>
-    <tr>
-      <td><strong>SQL (Relational)</strong></td>
-      <td>Strong consistency, complex queries, transactions</td>
-      <td>Harder to scale horizontally</td>
-      <td>Structured data, money, strong relationships</td>
-    </tr>
-    <tr>
-      <td><strong>NoSQL</strong></td>
-      <td>Easy horizontal scaling, flexible schema</td>
-      <td>Weaker consistency, limited complex queries</td>
-      <td>Large scale, flexible data, high traffic</td>
-    </tr>
-  </table>
+---
 
-  <h3>Important Techniques</h3>
-  <ul>
-    <li><strong>Replication</strong> → Copies of data on multiple machines (improves availability and read scaling)</li>
-    <li><strong>Sharding</strong> → Splits data across multiple databases (improves write scaling)</li>
-    <li><strong>Indexing</strong> → Makes reads fast (at the cost of slightly slower writes)</li>
-    <li><strong>Caching</strong> → Avoids hitting the database for frequent data</li>
-  </ul>
-</section>
+## Cheat Sheet 3: Scalability – How Systems Grow
 
-<!-- 9. Communication -->
-<section id="communication">
-  <h2>9. Communication Between Services</h2>
+### Vertical Scaling (Scale Up)
+**What it is**: Making one machine more powerful (more CPU, more RAM, faster disk).
 
-  <table>
-    <tr>
-      <th>Style</th>
-      <th>How it works</th>
-      <th>Pros</th>
-      <th>Cons</th>
-    </tr>
-    <tr>
-      <td><strong>Synchronous</strong> (REST, gRPC)</td>
-      <td>Caller waits for response</td>
-      <td>Simple to understand</td>
-      <td>Caller is blocked, risk of cascading failures</td>
-    </tr>
-    <tr>
-      <td><strong>Asynchronous</strong> (Message Queues / Events)</td>
-      <td>Caller sends message and continues</td>
-      <td>Better resilience and scalability</td>
-      <td>Harder to track full request flow</td>
-    </tr>
-  </table>
+**Why people use it**:
+- Very simple — no need to change application code much
+- Good for small-to-medium systems
 
-  <div class="tip">
-    <strong>Rule of Thumb:</strong> Prefer asynchronous communication when the caller does not need an immediate response.
-  </div>
-</section>
+**Why it has limits**:
+- There is a physical and cost limit to how powerful one machine can be
+- If that one machine dies, the whole system goes down (single point of failure)
+- Becomes extremely expensive at high levels
 
-<!-- 10. Patterns -->
-<section id="patterns">
-  <h2>10. Important Design Patterns</h2>
+### Horizontal Scaling (Scale Out)
+**What it is**: Adding more machines and distributing the work among them.
 
-  <table>
-    <tr>
-      <th>Pattern</th>
-      <th>What it solves</th>
-      <th>Why it is useful</th>
-    </tr>
-    <tr>
-      <td><strong>Cache-Aside</strong></td>
-      <td>How to use cache correctly</td>
-      <td>Most common and flexible caching approach</td>
-    </tr>
-    <tr>
-      <td><strong>Circuit Breaker</strong></td>
-      <td>Prevents repeated calls to a failing service</td>
-      <td>Stops cascading failures</td>
-    </tr>
-    <tr>
-      <td><strong>Retry with Backoff</strong></td>
-      <td>Handles temporary failures</td>
-      <td>Avoids overwhelming a recovering service</td>
-    </tr>
-    <tr>
-      <td><strong>Rate Limiting</strong></td>
-      <td>Controls how many requests a user can make</td>
-      <td>Protects system from overload or abuse</td>
-    </tr>
-    <tr>
-      <td><strong>Bulkhead</strong></td>
-      <td>Isolates resources</td>
-      <td>One failure does not bring down everything</td>
-    </tr>
-    <tr>
-      <td><strong>Saga</strong></td>
-      <td>Manages distributed transactions</td>
-      <td>Avoids slow and brittle two-phase commits</td>
-    </tr>
-    <tr>
-      <td><strong>CQRS</strong></td>
-      <td>Separates read and write concerns</td>
-      <td>Allows independent optimization</td>
-    </tr>
-    <tr>
-      <td><strong>Event Sourcing</strong></td>
-      <td>Stores changes instead of final state</td>
-      <td>Provides full audit trail and history</td>
-    </tr>
-  </table>
-</section>
+**Why it is preferred for large systems**:
+- You can keep adding machines almost without limit
+- If one machine dies, others can still serve users
+- Cost grows more linearly
+- Cloud providers make it easy to add/remove machines
 
-<!-- 11. Approach -->
-<section id="approach">
-  <h2>11. How to Approach a System Design Problem</h2>
+**Why it is harder**:
+- You must design the application so that work can be split across machines
+- Data consistency becomes more difficult
+- Networking, load balancing, and coordination become necessary
 
-  <ol>
-    <li>
-      <strong>Clarify Requirements</strong><br>
-      Functional requirements (what the system should do) + Non-functional requirements (scale, latency, availability).<br>
-      Ask questions about users, traffic, consistency needs, etc.
-    </li>
-    <li>
-      <strong>Estimate Scale</strong> (Back-of-the-envelope)<br>
-      Daily Active Users, Requests per second, Storage growth, Read/Write ratio.
-    </li>
-    <li>
-      <strong>Draw High-Level Design</strong><br>
-      Major components and data flow.
-    </li>
-    <li>
-      <strong>Identify Bottlenecks</strong><br>
-      Where will the system struggle first?
-    </li>
-    <li>
-      <strong>Add Scalability & Reliability</strong><br>
-      Caching, Load Balancing, Replication, Sharding, Queues.
-    </li>
-    <li>
-      <strong>Discuss Trade-offs</strong><br>
-      Why did you choose one approach over another?
-    </li>
-    <li>
-      <strong>Think About Failures</strong><br>
-      What happens if the database goes down? What happens if the cache fails? What happens during network issues?
-    </li>
-  </ol>
-</section>
+**Key insight for beginners**:  
+Almost every large modern system (Google, Netflix, Amazon, Meta) relies mainly on horizontal scaling.
 
-<!-- 12. Decision Guide -->
-<section id="guide">
-  <h2>12. Quick Decision Guide</h2>
+---
 
-  <table>
-    <tr>
-      <th>Situation</th>
-      <th>Recommended Starting Point</th>
-    </tr>
-    <tr>
-      <td>New project, small team</td>
-      <td>Modular Monolith</td>
-    </tr>
-    <tr>
-      <td>Need to scale reads</td>
-      <td>Caching + Read Replicas</td>
-    </tr>
-    <tr>
-      <td>Need to scale writes</td>
-      <td>Sharding</td>
-    </tr>
-    <tr>
-      <td>High and variable traffic</td>
-      <td>Horizontal Scaling + Load Balancer</td>
-    </tr>
-    <tr>
-      <td>Strong consistency required (e.g. money)</td>
-      <td>SQL + CP system</td>
-    </tr>
-    <tr>
-      <td>High availability, can accept slight delay</td>
-      <td>NoSQL + AP system</td>
-    </tr>
-    <tr>
-      <td>Real-time notifications or feeds</td>
-      <td>Event-Driven + Message Queue</td>
-    </tr>
-    <tr>
-      <td>Complex queries and reports</td>
-      <td>CQRS (separate read models)</td>
-    </tr>
-    <tr>
-      <td>Full audit history needed</td>
-      <td>Event Sourcing</td>
-    </tr>
-  </table>
-</section>
+## Cheat Sheet 4: Availability & Reliability
 
-<!-- 13. Final Advice -->
-<section id="advice">
-  <h2>13. Final Advice for Beginners</h2>
+**Availability** is usually expressed with “nines”:
 
-  <ol>
-    <li>Always start simple.</li>
-    <li>Measure and find the real bottleneck before optimizing.</li>
-    <li>Design for failure — assume things will break.</li>
-    <li>Prefer boring, proven technology over new shiny tools.</li>
-    <li>Learn by designing real systems (URL Shortener, Twitter, WhatsApp, YouTube, Uber, etc.).</li>
-  </ol>
+| Nines | Downtime per year | Why this number matters |
+|-------|-------------------|-------------------------|
+| 99% (2 nines) | ~3.65 days | Acceptable for many internal tools |
+| 99.9% (3 nines) | ~8.76 hours | Common target for many online services |
+| 99.99% (4 nines) | ~52 minutes | Expected by serious consumer products |
+| 99.999% (5 nines) | ~5 minutes | Required by critical systems (banking, infrastructure) |
 
-  <div class="note">
-    System Design is not about memorizing patterns. It is about understanding forces (scalability, consistency, complexity, cost, team size) and making deliberate trade-offs.
-  </div>
-</section>
+**How we improve availability** (and why each technique exists):
 
-<footer>
-  Happy Learning! • Made for complete beginners
-</footer>
+- **Redundancy**: Keep extra copies of servers, databases, etc.  
+  → Why: If one fails, another can take over.
 
-</body>
-</html>
+- **Failover**: Automatically switch traffic to the healthy copy.  
+  → Why: Manual switching is too slow and error-prone.
+
+- **Health Checks**: Continuously test whether a server is healthy.  
+  → Why: You need to know quickly when something is broken.
+
+- **Graceful Degradation**: When part of the system fails, the rest continues with reduced functionality.  
+  → Why: Complete failure is much worse than partial functionality.
+
+---
+
+## Cheat Sheet 5: CAP Theorem
+
+**What it says**:  
+In a distributed system (multiple machines), when a network partition happens (machines cannot talk to each other), you must choose between:
+
+- **Consistency**: All users see the same up-to-date data
+- **Availability**: The system keeps responding to every request
+
+**Why this theorem exists**:  
+It is mathematically impossible to fully have all three (Consistency + Availability + Partition Tolerance) at the same time when the network is unreliable.
+
+**Why Partition Tolerance is almost always required**:  
+Networks *do* fail. Cables break, switches die, data centers lose connectivity. You cannot pretend partitions will never happen.
+
+**Practical choices**:
+
+| Choice | What you sacrifice | When it is used | Why |
+|--------|--------------------|-----------------|-----|
+| **CP** | Availability during partition | Banking, inventory systems | Wrong data is worse than temporary unavailability |
+| **AP** | Strong consistency | Social media, feeds, shopping carts | Users prefer the system to stay up even if data is slightly stale |
+
+**Eventual Consistency**:  
+Many AP systems promise that *if no new updates are made*, all users will eventually see the same data. This is a practical compromise.
+
+---
+
+## Cheat Sheet 6: Common Architecture Styles
+
+### Monolith
+**What**: One single application that contains all features.
+
+**Why it is good for beginners and early products**:
+- Simple to develop, test, and deploy
+- Easy debugging
+- Transactions are easy (everything is in one process)
+
+**Why it becomes painful later**:
+- Hard to scale only the busy parts
+- Large codebase becomes difficult for many developers to work on
+- One bug can crash the entire system
+
+### Layered (N-tier)
+**What**: Application divided into horizontal layers (UI → Business Logic → Data Access → Database).
+
+**Why people use it**: Clear separation of concerns. UI developers don’t need to know database details.
+
+**Why it can become problematic**: Changes often require touching multiple layers. Business logic can become weak (“anemic”).
+
+### Microservices
+**What**: Many small, independent services, each responsible for one business capability.
+
+**Why companies move to it**:
+- Different teams can work and deploy independently
+- You can scale only the services that need it
+- You can use different technologies for different services
+
+**Why it is dangerous for beginners**:
+- Network calls are slower and can fail
+- Data consistency becomes hard
+- Operational complexity (monitoring, deployment, debugging) increases dramatically
+
+### Event-Driven
+**What**: Components communicate by sending events (“OrderPlaced”, “PaymentReceived”).
+
+**Why it is powerful**:
+- Services become loosely coupled
+- Easy to add new features by listening to existing events
+- Natural for asynchronous work
+
+**Why it is harder**: Flow of the system is not as obvious. Debugging requires good tracing tools.
+
+### Serverless
+**What**: You write small functions; the cloud provider runs and scales them for you.
+
+**Why it is attractive**: Almost zero server management. You pay only when the function runs.
+
+**Why it has limitations**: Cold starts, execution time limits, harder local testing, vendor lock-in.
+
+### CQRS
+**What**: Separate models for reading data and writing data.
+
+**Why it exists**: The way you write data efficiently is often different from the way you want to read/query it. Separating them allows optimization of both sides.
+
+### Event Sourcing
+**What**: Instead of storing the current state, store every change as an event.
+
+**Why it is useful**: You get a complete history. You can rebuild state at any point in time. Excellent for auditing.
+
+**Why it is complex**: More storage, more complexity in reading current state, event schema evolution must be handled carefully.
+
+---
+
+## Cheat Sheet 7: Main Building Blocks
+
+Each of these exists for a specific reason:
+
+- **Load Balancer** → Prevents one server from being overloaded and provides high availability.
+- **Cache** → Databases are relatively slow. Caching frequent data makes the system much faster.
+- **CDN** → Serves static content from locations close to users → reduces latency.
+- **Message Queue** → Allows services to talk asynchronously and absorb traffic spikes.
+- **Object Storage** → Cheap and scalable way to store large files (images, videos).
+- **API Gateway** → Single entry point. Handles authentication, rate limiting, routing.
+
+---
+
+## Cheat Sheet 8: Databases
+
+**SQL vs NoSQL** exists because different applications have different needs:
+
+- SQL shines when relationships and strong consistency matter.
+- NoSQL shines when you need massive scale and flexible data structures.
+
+**Replication** exists to improve availability and read performance.  
+**Sharding** exists to distribute write load and storage across many machines.  
+**Indexing** exists to make reads fast (at the cost of slightly slower writes and extra storage).  
+**Caching** exists because the fastest database query is the one you never make.
+
+---
+
+## Cheat Sheet 9: Communication Styles
+
+**Synchronous** (REST/gRPC): Simple mental model — request and wait for response.  
+**Problem**: If the called service is slow or down, the caller is also affected.
+
+**Asynchronous** (Queues/Events): Caller does not wait.  
+**Benefit**: Better resilience and ability to handle spikes.  
+**Cost**: More complex flow and eventual consistency.
+
+---
+
+## Cheat Sheet 10: Important Design Patterns
+
+Each pattern solves a recurring problem:
+
+- **Cache-Aside**: Most flexible caching pattern.
+- **Circuit Breaker**: Stops cascading failures.
+- **Retry with Backoff**: Handles temporary network glitches without overwhelming the system.
+- **Rate Limiting**: Protects the system from abuse or accidental overload.
+- **Saga**: Solves distributed transactions without using slow two-phase commits.
+- **Bulkhead**: Isolates failures (like compartments in a ship).
+
+---
+
+## Cheat Sheet 11: How to Approach a System Design Problem
+
+This step-by-step method exists because system design problems are open-ended. Without a structure, beginners get lost or jump into details too early.
+
+1. Clarify requirements → Prevents solving the wrong problem.
+2. Estimate scale → Helps you choose the right level of complexity.
+3. High-level design → Creates a shared picture.
+4. Identify bottlenecks → Focuses effort where it matters.
+5. Add scalability & reliability → Makes the design production-ready.
+6. Discuss trade-offs → Shows mature thinking.
+7. Think about failures → Real systems fail; good designs expect it.
+
+---
+
+## Cheat Sheet 12: Quick Decision Guide
+
+This exists to help beginners avoid common mistakes:
+- Don’t start with microservices.
+- Don’t over-engineer early.
+- Match the solution to the actual problem (consistency needs, traffic pattern, team size, etc.).
+
+---
+
+## Final Note for Beginners
+
+System Design is not about memorizing patterns. It is about understanding **forces** (scalability, consistency, complexity, cost, team size) and making deliberate trade-offs.
+
+---
+
+**Would you like me to now take one complete real-world example (for example: Design a URL Shortener or Design Twitter) and apply every part of these cheat sheets step-by-step so you can see how all these ideas work together in practice?**
