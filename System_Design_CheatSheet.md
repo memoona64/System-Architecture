@@ -317,4 +317,4 @@ System Design is not about memorizing patterns. It is about understanding **forc
 
 ---
 
-**Would you like me to now take one complete real-world example (for example: Design a URL Shortener or Design Twitter) and apply every part of these cheat sheets step-by-step so you can see how all these ideas work together in practice?**
+
