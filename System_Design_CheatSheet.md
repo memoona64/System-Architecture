@@ -1,21 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Design Notes – Complete Beginner Guide</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #e2e8f0;
-      --heading: #38bdf8;
-      --accent: #22d3ee;
-      --border: #334155;
-      --highlight: #fbbf24;
-      --success: #4ade80;
-      --muted: #94a3b8;
-    }
+ 
 
 
 </head>
